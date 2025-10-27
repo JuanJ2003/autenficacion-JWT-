@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil - JWT</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 40px; }
+    #token { word-break: break-all; color: darkblue; }
+  </style>
+</head>
+<body>
+
+  <h1>Perfil del Usuario</h1>
+  <p><b>Nombre:</b> <span id="nombre"></span></p>
+  <p><b>Correo:</b> <span id="correo"></span></p>
+  <p><b>Token JWT:</b></p>
+  <p id="token"></p>
+  <button id="cerrarSesion">Cerrar sesión</button>
+
+  <script>
+    const api = "http://127.0.0.1:5000";
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      alert("No estás autenticado");
+      window.location.href = "/";
+    }
+
+    async function cargarDatos() {
+      const res = await fetch(api + "/datos_usuario", {
+        headers: { "Authorization": "Bearer " + token }
+      });
+
+      const data = await res.json();
+
+      if (data.token_valido) {
+        document.getElementById("nombre").textContent = data.nombre;
+        document.getElementById("correo").textContent = data.correo;
+        document.getElementById("token").textContent = token;
+      } else {
+        alert("Token inválido o expirado");
+        window.location.href = "/";
+      }
+    }
+
+    cargarDatos();
+
+    document.getElementById("cerrarSesion").addEventListener("click", () => {
+      localStorage.clear();
+      window.location.href = "/";
+    });
+  </script>
+
+</body>
+</html>

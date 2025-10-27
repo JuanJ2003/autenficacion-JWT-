@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Administrador - Escuela JWT</title>
+  <link rel="stylesheet" href="StyleCss/style.css">
+</head>
+<body class="admin-page">
+  <header class="panel-header">
+    <h1>👨‍💼 Panel del Administrador</h1>
+    <button id="btnLogout" class="logout-btn">Cerrar sesión</button>
+  </header>
+
+  <main class="panel-container">
+    <section class="panel-card">
+      <h2>Registrar nuevo usuario</h2>
+      <p>🕒 Token expira en: <span id="exp" class="exp"></span></p>
+
+      <form id="formRegistro" class="panel-form">
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <input type="email" id="correo" placeholder="Correo electrónico" required>
+        <input type="password" id="contraseña" placeholder="Contraseña" required>
+
+        <select id="rol" required>
+          <option value="docente">Docente</option>
+          <option value="estudiante">Estudiante</option>
+        </select>
+
+        <button type="submit">Registrar</button>
+      </form>
+
+      <p id="msg" class="msg"></p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Escuela JWT — Panel de administración
+  </footer>
+
+  <script>
+    const api = "http://127.0.0.1:5000/api";
+    const token = localStorage.getItem("token");
+    const exp = localStorage.getItem("exp");
+    const msg = document.getElementById("msg");
+    document.getElementById("exp").textContent = exp || "N/A";
+
+    // Si no hay token, redirige al login
+    if (!token) window.location.href = "/";
+
+    // Cerrar sesión
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      localStorage.clear();
+      window.location.href = "/";
+    });
+
+    // Registro de usuarios
+    document.getElementById("formRegistro").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = "";
+      msg.classList.remove("error");
+
+      const data = {
+        nombre: nombre.value.trim(),
+        correo: correo.value.trim(),
+        contraseña: contraseña.value.trim(),
+        rol: rol.value
+      };
+
+      try {
+        const res = await fetch(api + "/register_user", {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        msg.textContent = result.msg || "Usuario registrado correctamente.";
+
+        if (!res.ok) msg.classList.add("error");
+        else document.getElementById("formRegistro").reset();
+      } catch (err) {
+        msg.textContent = "Error de conexión con el servidor.";
+        msg.classList.add("error");
+      }
+    });
+  </script>
+</body>
+</html>

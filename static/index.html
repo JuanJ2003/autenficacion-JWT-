@@ -2,87 +2,71 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Login con JWT - Flask</title>
-  <style>
-    body { font-family: Arial; text-align: center; margin-top: 40px; }
-    form { margin: 20px auto; width: 300px; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
-    input { margin: 5px; padding: 8px; width: 90%; }
-    button { padding: 8px 15px; margin-top: 10px; }
-    #msg { color: green; }
-    #error { color: red; }
-  </style>
+  <title>Escuela JWT - Iniciar sesión</title>
+  <link rel="stylesheet" href="StyleCss/style.css">
 </head>
-<body>
+<body class="login-page">
+  <header class="login-header">
+    <h1>🎓 Escuela JWT</h1>
+  </header>
 
-  <h1>Autenticación con JWT</h1>
+  <main class="login-container">
+    <div class="login-card">
+      <h2>Inicio de sesión</h2>
+      <form id="formLogin">
+        <input type="email" id="correo" placeholder="Correo institucional" required>
+        <input type="password" id="contraseña" placeholder="Contraseña" required>
+        <button type="submit">Iniciar sesión</button>
+      </form>
+      <p id="msg" class="msg"></p>
+    </div>
+  </main>
 
-  <h2>Registro</h2>
-  <form id="formRegister">
-    <input type="text" id="nombre" placeholder="Nombre" required><br>
-    <input type="email" id="correoReg" placeholder="Correo" required><br>
-    <input type="password" id="contraseñaReg" placeholder="Contraseña" required><br>
-    <button type="submit">Registrar</button>
-  </form>
-
-  <h2>Login</h2>
-  <form id="formLogin">
-    <input type="email" id="correo" placeholder="Correo" required><br>
-    <input type="password" id="contraseña" placeholder="Contraseña" required><br>
-    <button type="submit">Iniciar sesión</button>
-  </form>
-
-  <p id="msg"></p>
-  <p id="error"></p>
+  <footer>
+    © 2025 Escuela JWT — Sistema de autenticación con tokens
+  </footer>
 
   <script>
-    const api = "http://127.0.0.1:5000";
+    const api = "http://127.0.0.1:5000/api";
+    const form = document.getElementById("formLogin");
+    const msg = document.getElementById("msg");
 
-    // 🧾 Registro
-    document.getElementById("formRegister").addEventListener("submit", async (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      msg.textContent = "";
+
       const data = {
-        nombre: document.getElementById("nombre").value,
-        correo: document.getElementById("correoReg").value,
-        contraseña: document.getElementById("contraseñaReg").value
+        correo: correo.value.trim(),
+        contraseña: contraseña.value.trim()
       };
 
-      const res = await fetch(api + "/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
+      try {
+        const res = await fetch(api + "/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
 
-      const result = await res.json();
-      document.getElementById("msg").textContent = result.msg || "Registro exitoso";
-      document.getElementById("error").textContent = "";
-    });
+        const result = await res.json();
 
-    // 🔐 Login
-    document.getElementById("formLogin").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const data = {
-        correo: document.getElementById("correo").value,
-        contraseña: document.getElementById("contraseña").value
-      };
+        if (res.ok) {
+          localStorage.setItem("token", result.token);
+          localStorage.setItem("rol", result.rol);
+          localStorage.setItem("exp", result.expiracion);
 
-      const res = await fetch(api + "/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-
-      const result = await res.json();
-
-      if (res.ok) {
-        localStorage.setItem("token", result.token);
-        localStorage.setItem("nombre", result.nombre);
-        localStorage.setItem("correo", result.correo);
-        window.location.href = "/perfil";
-      } else {
-        document.getElementById("error").textContent = result.msg || "Error al iniciar sesión";
+          // Redirección según rol
+          if (result.rol === "admin") window.location.href = "/admin.html";
+          else if (result.rol === "docente") window.location.href = "/docente.html";
+          else window.location.href = "/estudiante.html";
+        } else {
+          msg.textContent = result.msg || "Credenciales incorrectas.";
+          msg.classList.add("error");
+        }
+      } catch (err) {
+        msg.textContent = "Error de conexión con el servidor.";
+        msg.classList.add("error");
       }
     });
   </script>
-
 </body>
 </html>

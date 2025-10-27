@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estudiante - Escuela JWT</title>
+  <link rel="stylesheet" href="StyleCss/style.css">
+</head>
+<body class="estudiante-page">
+  <header class="panel-header">
+    <h1>🎓 Panel del Estudiante</h1>
+    <button id="btnLogout" class="logout-btn">Cerrar sesión</button>
+  </header>
+
+  <main class="panel-container">
+    <section class="panel-card">
+      <h2>Datos del estudiante</h2>
+
+      <div class="info-box">
+        <p><strong>Nombre:</strong> <span id="nombre"></span></p>
+        <p><strong>Correo:</strong> <span id="correo"></span></p>
+        <p><strong>Rol:</strong> <span id="rol"></span></p>
+        <p><strong>🕒 Token expira en:</strong> <span id="exp" class="exp"></span></p>
+      </div>
+
+      <hr>
+
+      <h2>📚 Notas por materia</h2>
+      <table id="tablaNotas" class="tabla-notas">
+        <thead>
+          <tr>
+            <th>Materia</th>
+            <th>Nota</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>© 2025 Escuela JWT — Panel Estudiante</footer>
+
+  <script>
+    const api = "http://127.0.0.1:5000/api";
+    const token = localStorage.getItem("token");
+    const exp = localStorage.getItem("exp");
+    const expSpan = document.getElementById("exp");
+
+    if (!token) window.location.href = "/";
+
+    // Mostrar cuenta regresiva del token
+    if (exp) {
+      let tiempoRestante = parseInt(exp);
+      const intervalo = setInterval(() => {
+        expSpan.textContent = `${tiempoRestante}s`;
+        tiempoRestante--;
+        if (tiempoRestante < 0) {
+          clearInterval(intervalo);
+          alert("⏳ Tu sesión ha expirado. Debes volver a iniciar sesión.");
+          localStorage.clear();
+          window.location.href = "/";
+        }
+      }, 1000);
+    } else {
+      expSpan.textContent = "N/A";
+    }
+
+    //Botón cerrar sesión
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      localStorage.clear();
+      window.location.href = "/";
+    });
+
+    //Función para llamadas autenticadas
+    async function fetchConToken(url) {
+      const res = await fetch(url, { headers: { "Authorization": "Bearer " + token } });
+      if (res.status === 401) {
+        alert("Sesión expirada. Inicia sesión nuevamente.");
+        localStorage.clear();
+        window.location.href = "/";
+        return null;
+      }
+      return res.json();
+    }
+
+    //Cargar perfil
+    async function cargarPerfil() {
+      const data = await fetchConToken(api + "/perfil_datos");
+      if (!data) return;
+      document.getElementById("nombre").textContent = data.nombre;
+      document.getElementById("correo").textContent = data.correo;
+      document.getElementById("rol").textContent = data.rol;
+    }
+
+    //Cargar notas
+    async function cargarNotas() {
+      const data = await fetchConToken(api + "/estudiante_materias");
+      if (!data) return;
+      const tbody = document.querySelector("#tablaNotas tbody");
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="2">No hay notas registradas.</td></tr>`;
+      } else {
+        tbody.innerHTML = data
+          .map(n => `<tr><td>${n.materia}</td><td>${n.nota}</td></tr>`)
+          .join("");
+      }
+    }
+
+    cargarPerfil();
+    cargarNotas();
+  </script>
+</body>
+</html>

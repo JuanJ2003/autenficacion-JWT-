@@ -1,0 +1,352 @@
+
+/* ==============================
+   RELOJ DE EXPIRACIÓN
+   ============================== */
+#exp {
+  font-weight: bold;
+  color: #d9534f;
+}
+
+/* ==============================
+   PIE DE PÁGINA
+   ============================== */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #1a3b6d;
+  color: white;
+  margin-top: auto;
+}
+
+/* ==============================
+   DIFERENTES COLORES POR ROL
+   ============================== */
+body.admin header {
+  background-color: #1a3b6d; /* Azul */
+}
+
+body.docente header {
+  background-color: #8e44ad; /* Morado */
+}
+
+body.estudiante header {
+  background-color: #16a085; /* Verde azulado */
+}
+
+/* ==============================
+   Mensajes
+   ============================== */
+#msg {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+/* ==============================
+   LOGIN PAGE (Ajustado y centrado)
+   ============================== */
+body.login-page {
+  background: linear-gradient(135deg, #1a3b6d, #3f5a9c);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+}
+
+.login-header h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.login-card {
+  background: white;
+  color: #333;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  width: 90%;
+  max-width: 350px;
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.login-card h2 {
+  margin-bottom: 1rem;
+  color: #1a3b6d;
+  font-size: 1.4rem;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.login-card input {
+  width: 90%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+.login-card button {
+  background-color: #1a3b6d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  width: 90%;
+}
+
+.login-card button:hover {
+  background-color: #15315a;
+}
+
+.msg {
+  margin-top: 1rem;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.msg.error {
+  color: #d9534f;
+}
+
+footer {
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==============================
+   PANEL ADMINISTRADOR
+   ============================== */
+
+body.admin-page {
+  background: linear-gradient(135deg, #0e223f, #2b4a80);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+}
+
+.panel-header {
+  background-color: rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.panel-header h1 {
+  font-size: 1.6rem;
+}
+
+.logout-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #c0392b;
+}
+
+.panel-container {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.panel-card {
+  background-color: white;
+  color: #333;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.panel-card h2 {
+  margin-bottom: 0.8rem;
+  color: #1a3b6d;
+}
+
+.panel-card p {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.exp {
+  color: #1a3b6d;
+  font-weight: bold;
+}
+
+.panel-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.panel-form input,
+.panel-form select {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+.panel-form button {
+  background-color: #1a3b6d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.panel-form button:hover {
+  background-color: #15315a;
+}
+
+.msg {
+  margin-top: 1rem;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.msg.error {
+  color: #d9534f;
+}
+
+footer {
+  background-color: rgba(0, 0, 0, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  padding: 0.8rem;
+  font-size: 0.9rem;
+}
+
+/* ==============================
+   PANEL DOCENTE
+   ============================== */
+
+body.docente-page {
+  background: linear-gradient(135deg, #0e3a3a, #195c5c);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+}
+
+.info-box {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #333;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  text-align: left;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.listado {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.listado li {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #333;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  padding: 0.7rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.listado li:hover {
+  transform: scale(1.02);
+}
+
+/* ==============================
+   PANEL ESTUDIANTE
+   ============================== */
+
+body.estudiante-page {
+  background: linear-gradient(135deg, #3b1d63, #5e2fa0);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+}
+
+.tabla-notas {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #333;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.tabla-notas th,
+.tabla-notas td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabla-notas th {
+  background-color: #4b0082;
+  color: white;
+}
+
+.tabla-notas tr:hover {
+  background-color: rgba(75, 0, 130, 0.1);
+}
+
